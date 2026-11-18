@@ -20,6 +20,9 @@ dependencies = [
     "shapely>=2.1.2",
 ]
 
+[project.scripts]
+receptor-geoparquet = "receptor_geoparquet.cli:main"
+
 [build-system]
 requires = ["uv_build>=0.11.21,<0.12.0"]
 build-backend = "uv_build"
