@@ -18,8 +18,8 @@ from receptor_geoparquet.schemas import (
 
 def test_pipeline_config_defaults_and_validation():
     cfg = PipelineConfig(
-        raw_s3_prefix="s3://bluesky-playground-dev-artifacts-545607068190/reference/raw",
-        output_s3_uri="s3://bluesky-playground-dev-artifacts-545607068190/reference/receptors.parquet",
+        raw_s3_prefix="s3://test-bucket/reference/raw",
+        output_s3_uri="s3://test-bucket/reference/receptors.parquet",
     )
     assert cfg.countries == ["US", "MX", "CA"]
     assert cfg.sources is None
