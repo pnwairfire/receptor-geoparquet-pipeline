@@ -21,7 +21,9 @@ from receptor_geoparquet.sources._common import (
 
 SOURCE_AGENCY = "USFS_CLASS_I"
 DEFAULT_USFS_CLASS1_URL = (
-    "https://data.fs.usda.gov/geodata/edw/edw_resources/shp/S_USA.ClassI_Area.zip"
+    "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/"
+    "Mandatory_Class1_Federal_Areas/FeatureServer/0/query"
+    "?where=1%3D1&outFields=OBJECTID,NAME,STATE,AGENCY,ID,EPAREGION,Visibility,Area_acres&f=geojson"
 )
 _VECTOR_SUFFIXES = (".shp", ".gpkg", ".geojson", ".fgb")
 
@@ -101,7 +103,7 @@ def load_usfs_class1(
     if "US" not in config.countries:
         return empty_receptor_frame()
 
-    dest_path = work_dir / "usfs_class1" / "S_USA.ClassI_Area.zip"
+    dest_path = work_dir / "usfs_class1" / "epa_oaqps_class1_areas.geojson"
     fetch_https_file(
         url,
         dest_path,

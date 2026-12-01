@@ -26,7 +26,8 @@ from receptor_geoparquet.sources._common import (
 
 SOURCE_AGENCY = "NRCAN_CGNDB"
 DEFAULT_NRCAN_CGNDB_URL = (
-    "https://ftp.maps.canada.ca/pub/nrcan_rncan/vector/geobase_cgndb_toponymie/cgndb_csv_eng.zip"
+    "https://ftp.maps.canada.ca/pub/nrcan_rncan/vector/"
+    "geobase_cgn_toponyme/prov_csv_eng/cgn_canada_csv_eng.zip"
 )
 _CSV_SUFFIXES = (".csv", ".txt")
 _POPULATED_CONCISE_CODES = frozenset({"POP", "CITY", "TOWN", "VLG", "HAM", "MUN", "COM"})
@@ -135,7 +136,7 @@ def load_nrcan_cgndb(
     if "CA" not in config.countries:
         return empty_receptor_frame()
 
-    dest_path = work_dir / "nrcan_cgndb" / "cgndb_csv_eng.zip"
+    dest_path = work_dir / "nrcan_cgndb" / "cgn_canada_csv_eng.zip"
     fetch_https_file(
         url,
         dest_path,
